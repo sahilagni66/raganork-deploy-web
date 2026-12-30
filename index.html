@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raganork Deploy — Session Generator</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <span class="badge">⚡ Raganork-MD</span>
+        <h1>DEPLOY BOT</h1>
+        <p class="sub">Apna number pair karo — session ban jaayega aur seedha aapke database me save hoga.</p>
+
+        <!-- Step 1: number + database -->
+        <div id="step1" class="step">
+          <label for="number">WhatsApp number</label>
+          <input
+            id="number"
+            type="tel"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Country code ke saath, bina + ya space (e.g. 919876543210)"
+          />
+
+          <label for="databaseUrl" class="top-gap">PostgreSQL DATABASE_URL</label>
+          <input
+            id="databaseUrl"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="postgres://user:password@host:5432/dbname"
+          />
+          <p class="hint">Ye bilkul wahi database hai jo aapke bot me hai (Render / Koyeb / Railway / Neon / Supabase).</p>
+
+          <button id="deployBtn" class="primary">Generate Session</button>
+        </div>
+
+        <!-- Step 2: pairing code -->
+        <div id="step2" class="step hidden">
+          <p class="label">Pairing code</p>
+          <div id="code" class="code">•••• ••••</div>
+          <p class="hint">
+            WhatsApp kholo → <b>Linked devices</b> → <b>Link a Device</b> →
+            <b>Link with phone number instead</b> → yeh code daalein.
+          </p>
+          <div class="loader"><span></span> Link hone ka intezaar…</div>
+        </div>
+
+        <!-- Step 3: session -->
+        <div id="step3" class="step hidden">
+          <p class="label">Session</p>
+          <div id="session" class="session">RGNK~••••••</div>
+          <button id="copyBtn" class="primary">Copy Session</button>
+          <p class="hint top-gap">
+            Ab apne bot me ye do environment variables set karein:<br /><br />
+            <b>SESSION</b> = <span class="mono">upar wala RGNK~…</span><br />
+            <b>DATABASE_URL</b> = <span class="mono">jo aapne yahan diya</span>
+          </p>
+          <button id="shareBtn" class="ghost">Share with friends 🤝</button>
+        </div>
+
+        <p id="error" class="error hidden"></p>
+      </section>
+
+      <p class="foot">Pairing Baileys se hota hai · Session aapke database me hi save hota hai.</p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
