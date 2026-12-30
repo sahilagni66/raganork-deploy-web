@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://raganork-deploy-site.onrender.com/api/:path*"
+      "destination": "https://raganork-deploy-site.go.altare.global/api/:path*"
     }
   ]
 }
